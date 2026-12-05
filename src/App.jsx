@@ -69,6 +69,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    // Keep canonical URL synced dynamically to the active Vercel/live origin
+    const href = `${window.location.origin}/`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = href;
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && mkdir -p dist/assets && cp -R assets/. dist/assets/ && cp robots.txt sitemap.xml dist/",
+    "build": "vite build && mkdir -p dist/assets && cp -R assets/. dist/assets/ && cp robots.txt dist/",
     "preview": "vite preview"
   },
   "dependencies": {
