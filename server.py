@@ -34,8 +34,9 @@ def load_env():
 
 
 def send_via_smtp(env, to_email, name, edition, rating, message):
-    smtp_user = env.get("SMTP_USER")
-    smtp_pass = env.get("SMTP_PASS")
+    gmail_pass = env.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
+    smtp_user = env.get("SMTP_USER") or (to_email if gmail_pass else "")
+    smtp_pass = (env.get("SMTP_PASS") or gmail_pass).replace(" ", "").strip()
     if not smtp_user or not smtp_pass:
         return False
 
