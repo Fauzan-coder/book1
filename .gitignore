@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+reviews.jsonl
+*.pdf
+__pycache__/
+*.pyc
+.DS_Store
