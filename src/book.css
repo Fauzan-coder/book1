@@ -1144,14 +1144,15 @@ a {
 }
 
 /* ==========================================================================
-   STAY IN TOUCH BANNER
+   UNIFIED CLOSING BAND (STAY IN TOUCH + FOOTER UNDER ONE BACKGROUND)
    ========================================================================== */
 
-.newsletter-section {
+.closing-band {
   position: relative;
-  padding: 96px 0;
+  padding: 96px 0 28px;
   overflow: hidden;
-  background: #071321;
+  background: #050b14;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .newsletter-bg {
@@ -1164,26 +1165,39 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 75% center;
+  object-position: 78% 34%;
 }
 
 .newsletter-overlay {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(6, 16, 30, 0.96) 0%, rgba(10, 29, 54, 0.86) 44%, rgba(6, 16, 30, 0.3) 78%, rgba(6, 16, 30, 0.45) 100%),
-    linear-gradient(180deg, rgba(6, 9, 13, 0.55) 0%, transparent 25%, transparent 75%, rgba(6, 9, 13, 0.75) 100%);
+    linear-gradient(
+      90deg,
+      rgba(5, 13, 25, 0.96) 0%,
+      rgba(9, 24, 44, 0.85) 45%,
+      rgba(5, 13, 25, 0.34) 78%,
+      rgba(5, 13, 25, 0.48) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 10, 16, 0.65) 0%,
+      rgba(6, 10, 16, 0.08) 28%,
+      rgba(5, 11, 20, 0.62) 64%,
+      rgba(4, 7, 12, 0.94) 86%,
+      #04070b 100%
+    );
 }
 
 .newsletter-monogram {
   position: absolute;
   right: 16%;
-  top: 50%;
-  transform: translateY(-52%);
+  top: 34%;
+  transform: translateY(-50%);
   font-family: var(--font-display);
   font-size: clamp(14rem, 24vw, 24rem);
   line-height: 1;
-  color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.09);
   pointer-events: none;
   z-index: 1;
 }
@@ -1208,7 +1222,7 @@ a {
 
 .newsletter-copy {
   font-size: 0.92rem;
-  color: rgba(242, 237, 227, 0.78);
+  color: rgba(242, 237, 227, 0.8);
   margin-bottom: 26px;
 }
 
@@ -1224,93 +1238,54 @@ a {
   flex: 1;
 }
 
-/* ==========================================================================
-   FOOTER (No Fake Socials — Real Book Links Only)
-   ========================================================================== */
-
-.site-footer {
-  background: linear-gradient(180deg, #060c14 0%, #030508 100%);
-  border-top: 1px solid var(--border-subtle);
-  padding-top: 64px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+.footer-merged-grid {
+  margin-top: 72px;
+  padding-top: 44px;
+  padding-bottom: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 40px;
-  padding-bottom: 52px;
-  align-items: start;
 }
 
-.footer-col h4 {
+.footer-about h4 {
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   color: var(--text-ivory);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .footer-about p {
-  font-size: 0.84rem;
-  color: var(--text-dim);
+  font-size: 0.86rem;
+  color: rgba(242, 237, 227, 0.72);
   line-height: 1.75;
-  max-width: 280px;
+  max-width: 380px;
 }
 
-.footer-center {
+.footer-imprint {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  border-left: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  padding: 4px 24px;
+  align-items: flex-end;
+  gap: 18px;
 }
 
 .footer-brand {
-  margin-bottom: 22px;
+  padding-right: 0;
 }
 
 .footer-store-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 8px;
-}
-
-.footer-links {
-  padding-left: 24px;
-}
-
-.footer-links ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-links a,
-.footer-link-btn {
-  font-size: 0.84rem;
-  color: var(--text-dim);
-  transition: color 0.2s ease;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.footer-links a:hover,
-.footer-link-btn:hover {
-  color: var(--text-ivory);
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--border-subtle);
-  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 22px;
   text-align: center;
   font-size: 0.74rem;
   letter-spacing: 0.08em;
@@ -1637,27 +1612,27 @@ a {
     grid-template-columns: 1fr;
   }
 
-  /* Stay In Touch Banner: reveal cobalt ribbon cleanly above form */
-  .newsletter-section {
-    padding: 230px 0 64px;
+  /* Unified Closing Band (Stay In Touch + Footer) on mobile */
+  .closing-band {
+    padding: 230px 0 28px;
   }
 
   .newsletter-bg img {
-    object-position: 76% 24%;
+    object-position: 76% 16%;
   }
 
   .newsletter-overlay {
     background: linear-gradient(
       180deg,
-      rgba(6, 16, 30, 0.24) 0%,
-      rgba(6, 16, 30, 0.48) 36%,
-      rgba(6, 16, 30, 0.94) 58%,
-      #06101e 100%
+      rgba(5, 13, 25, 0.24) 0%,
+      rgba(5, 13, 25, 0.45) 26%,
+      rgba(5, 11, 20, 0.92) 44%,
+      rgba(4, 7, 12, 0.96) 100%
     );
   }
 
   .newsletter-monogram {
-    top: 24%;
+    top: 18%;
     right: 8%;
     font-size: 11rem;
     opacity: 0.45;
@@ -1668,27 +1643,21 @@ a {
     align-items: stretch;
   }
 
-  /* Footer */
-  .site-footer {
-    padding-top: 48px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
+  .footer-merged-grid {
+    margin-top: 48px;
+    padding-top: 32px;
+    padding-bottom: 28px;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 28px;
-    padding-bottom: 36px;
   }
 
-  .footer-center {
-    border-left: none;
-    border-right: none;
-    border-top: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 28px 0;
+  .footer-imprint {
+    align-items: flex-start;
   }
 
-  .footer-links {
-    padding-left: 0;
+  .footer-store-row {
+    justify-content: flex-start;
   }
 
   .reader-footer-bar,

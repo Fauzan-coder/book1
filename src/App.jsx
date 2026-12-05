@@ -786,106 +786,87 @@ export default function App() {
           </div>
         </section>
 
-        {/* ================= STAY IN TOUCH BANNER ================= */}
-        <section className="newsletter-section" id="stay-in-touch">
-          <div className="newsletter-bg">
-            <img
-              src="assets/newsletter-ribbon.jpg"
-              alt="A cobalt blue ribbon tied around a wet bare winter branch above a dark misty river"
-              loading="lazy"
-            />
-            <div className="newsletter-overlay" />
-          </div>
-
-          <div className="newsletter-monogram" aria-hidden="true">Z</div>
-
-          <div className="container newsletter-inner">
-            <div className="newsletter-content">
-              <span className="eyebrow-text">READER DISPATCHES &amp; RELEASE ALERTS</span>
-              <h2 className="newsletter-title">
-                STAY<br />
-                IN TOUCH
-              </h2>
-              <p className="newsletter-copy">
-                Join Fabian Zaan’s reader list for hardcover launch announcements, reading group
-                discussion guides, and early chapters from the next novel.
-              </p>
-
-              <form className="subscribe-form" onSubmit={handleSubscribe} noValidate>
-                <div className="subscribe-input-wrap">
-                  <TextInput
-                    type="email"
-                    label="Email address"
-                    isLabelHidden
-                    placeholder="Enter your email address"
-                    value={subEmail}
-                    onChange={(val) => setSubEmail(val)}
-                  />
-                </div>
-                <Button type="submit" variant="primary" size="lg" label="Subscribe" />
-              </form>
-
-              {subStatus && (
-                <Banner status={subStatus.status} title={subStatus.title} />
-              )}
-            </div>
-          </div>
-        </section>
       </main>
 
-      {/* ================= FOOTER (REAL BOOK LINKS ONLY) ================= */}
-      <footer className="site-footer">
-        <div className="container footer-grid">
-          <div className="footer-col footer-about">
-            <h4>ABOUT</h4>
-            <p>
-              <strong>Fabian Zaan</strong> writes dark, character-driven psychological thrillers about
-              memory, coercive control, and the truths families bury to survive.
+      {/* ================= UNIFIED STAY IN TOUCH & FOOTER ================= */}
+      <footer className="closing-band" id="stay-in-touch">
+        <div className="newsletter-bg">
+          <img
+            src="assets/newsletter-ribbon.jpg"
+            alt="A cobalt blue ribbon tied around a wet bare winter branch above a dark misty river"
+            loading="lazy"
+          />
+          <div className="newsletter-overlay" />
+        </div>
+
+        <div className="newsletter-monogram" aria-hidden="true">Z</div>
+
+        <div className="container newsletter-inner">
+          <div className="newsletter-content">
+            <span className="eyebrow-text">READER DISPATCHES &amp; RELEASE ALERTS</span>
+            <h2 className="newsletter-title">
+              STAY<br />
+              IN TOUCH
+            </h2>
+            <p className="newsletter-copy">
+              Join Fabian Zaan’s reader list for hardcover launch announcements, reading group
+              discussion guides, and early chapters from the next novel.
             </p>
+
+            <form className="subscribe-form" onSubmit={handleSubscribe} noValidate>
+              <div className="subscribe-input-wrap">
+                <TextInput
+                  type="email"
+                  label="Email address"
+                  isLabelHidden
+                  placeholder="Enter your email address"
+                  value={subEmail}
+                  onChange={(val) => setSubEmail(val)}
+                />
+              </div>
+              <Button type="submit" variant="primary" size="lg" label="Subscribe" />
+            </form>
+
+            {subStatus && (
+              <Banner status={subStatus.status} title={subStatus.title} />
+            )}
           </div>
 
-          <div className="footer-col footer-center">
-            <a href="#home" className="brand-mark footer-brand" aria-label="Fabian Zaan">
-              <span className="brand-monogram" aria-hidden="true">Z</span>
-              <span className="brand-primary">FABIAN</span>
-              <span className="brand-secondary">Z A A N</span>
-            </a>
+          <div className="footer-merged-grid">
+            <div className="footer-about">
+              <h4>ABOUT</h4>
+              <p>
+                <strong>Fabian Zaan</strong> writes dark, character-driven psychological thrillers about
+                memory, coercive control, and the truths families bury to survive.
+              </p>
+            </div>
 
-            <div className="footer-store-row" aria-label="Book Storefronts">
-              {STORE_LINKS.map((store) => (
-                <Button
-                  key={store.id}
-                  variant="secondary"
-                  size="sm"
-                  label={store.shortLabel}
-                  href={store.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              ))}
+            <div className="footer-imprint">
+              <a href="#home" className="brand-mark footer-brand" aria-label="Fabian Zaan">
+                <span className="brand-monogram" aria-hidden="true">Z</span>
+                <span className="brand-primary">FABIAN</span>
+                <span className="brand-secondary">Z A A N</span>
+              </a>
+
+              <div className="footer-store-row" aria-label="Book Storefronts">
+                {STORE_LINKS.map((store) => (
+                  <Button
+                    key={store.id}
+                    variant="secondary"
+                    size="sm"
+                    label={store.shortLabel}
+                    href={store.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="footer-col footer-links">
-            <h4>QUICK LINKS</h4>
-            <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#story">The Story</a></li>
-              <li><a href="#book">The Book</a></li>
-              <li>
-                <button type="button" className="footer-link-btn" onClick={() => setExcerptOpen(true)}>
-                  Chapter 01 Excerpt
-                </button>
-              </li>
-              <li><a href="#characters">Characters</a></li>
-              <li><a href="#reviews">Send a Review</a></li>
-              <li><a href="#stay-in-touch">Stay In Touch</a></li>
-            </ul>
+          <div className="footer-bottom">
+            <p>&copy; 2026 Fabian Zaan. All Rights Reserved.</p>
           </div>
-        </div>
-
-        <div className="footer-bottom">
-          <p>&copy; 2026 Fabian Zaan. All Rights Reserved.</p>
         </div>
       </footer>
 
