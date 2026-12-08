@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && mkdir -p dist/assets && cp -R assets/. dist/assets/ && cp robots.txt sitemap.xml google016a482d079b1773.html dist/",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr-tmp && node scripts/prerender.mjs && mkdir -p dist/assets && cp -R assets/. dist/assets/ && cp robots.txt sitemap.xml google016a482d079b1773.html dist/",
     "preview": "vite preview"
   },
   "dependencies": {
